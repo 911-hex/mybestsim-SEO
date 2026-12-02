@@ -21,9 +21,6 @@ app = FastAPI(
     version="1.1.0",
 )
 
-# CORS: autoriser le frontend GitHub Pages et les tests locaux.
-# FRONTEND_ORIGINS peut être défini dans Render avec une liste d'origines
-# séparées par des virgules (sans chemin après le domaine).
 default_origins = [
     "https://911-hex.github.io",
     "https://mybestsim-seo.onrender.com",
@@ -492,7 +489,6 @@ async def recommendations(
     }
 
 
-# Servir l’article depuis le même serveur que l’API pour éviter les erreurs CORS.
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 if (FRONTEND_DIR / "index.html").is_file():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
