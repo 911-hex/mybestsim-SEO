@@ -298,10 +298,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   
   // Utilise automatiquement l'origine du site hébergé.
-  const apiBase = (
-    document.documentElement.dataset.apiBase ||
-    window.location.origin
-  ).replace(/\/+$/, "");
+  
+  const apiBase = window.location.origin.replace(/\/+$/, "");
+
 
   let requestNumber = 0;
   const pageSize = 10;
