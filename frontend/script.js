@@ -296,13 +296,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!form || !destinationInput || !refreshButton || !status || !results || !controls || !showMoreButton || !toggleOffersButton) return;
 
-  // Si la page est servie par FastAPI sur le port 8000, utilise la même origine (évite CORS).
-  // Si la page est servie séparément, utilise le backend local par défaut.
-  const pageOrigin = window.location.origin;
-  const defaultApiBase = (pageOrigin === "http://127.0.0.1:8000" || pageOrigin === "http://localhost:8000")
-    ? pageOrigin
-    : "http://127.0.0.1:8000";
-  const apiBase = (document.documentElement.dataset.apiBase || defaultApiBase).replace(/\/+$/, "");
+  
+  // Utilise automatiquement l'origine du site hébergé.
+  const apiBase = (
+    document.documentElement.dataset.apiBase ||
+    window.location.origin
+  ).replace(/\/+$/, "");
+
   let requestNumber = 0;
   const pageSize = 10;
   let offerCards = [];
