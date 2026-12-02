@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
   // Utilise automatiquement l'origine du site hébergé.
   
-  const apiBase = window.location.origin.replace(/\/+$/, "");
+  const apiBase = "";
 
 
   let requestNumber = 0;
@@ -436,7 +436,16 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const params = new URLSearchParams({ destination });
       if (forceRefresh) params.set("refresh", "true");
-      const response = await fetch(`${apiBase}/api/catalogue?${params.toString()}`, { headers: { "Accept": "application/json" } });
+      const response = await fetch(   
+        `/api/catalogue?${params.toString()}`,
+        {     
+          method: "GET",     
+          headers: {       
+            "Accept": "application/json"     
+          },     
+          cache: "no-store"   
+        } 
+      );
       let payload;
       try { payload = await response.json(); }
       catch { throw new Error(`Le backend a renvoyé une réponse non JSON (HTTP ${response.status}).`); }
